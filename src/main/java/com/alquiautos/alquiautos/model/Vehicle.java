@@ -1,11 +1,37 @@
 package com.alquiautos.alquiautos.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "vehicles")
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "dtype")
 public class Vehicle {
+    @Id
     private String plate;
+
+    @Column(nullable = false)
     private String brand;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private Category category;
+
+    @Column(nullable = false)
     private boolean available;
+
+    @Column(nullable = false)
     private double baseRatePerDay;
+
+    public Vehicle() {}
 
     public Vehicle(String plate, String brand, Category category, double baseRatePerDay) {
         this.plate = plate;
@@ -46,6 +72,4 @@ public class Vehicle {
     public void setAvailable(boolean available) {
         this.available = available;
     }
-    // equals/hashCode based on plate
-    // isAvailable(), setAvailable(...)
 }
