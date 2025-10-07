@@ -23,7 +23,7 @@ public class VehicleService {
     }
 
     public List<Vehicle> listAvailable() {
-        return repo.findAvailable();
+        return repo.findByAvailableTrue();
     }
 
     public List<Vehicle> listByCategory(Category c) {

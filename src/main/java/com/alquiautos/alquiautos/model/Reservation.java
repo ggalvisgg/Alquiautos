@@ -2,14 +2,39 @@ package com.alquiautos.alquiautos.model;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "reservations")
 public class Reservation {
+    @Id
     private String id;
+
+    @Column(nullable = false)
     private String userId;
+
+    @Column(nullable = false)
     private String vehiclePlate;
+
+    @Column(nullable = false)
     private LocalDate startDate;
+
+    @Column(nullable = false)
     private LocalDate endDate;
+
+    @Column(nullable = false)
     private double totalPrice;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private ReservationStatus status;
+
+    public Reservation() {}
 
     public Reservation(String id, String userId, String vehiclePlate, LocalDate startDate, LocalDate endDate, double totalPrice) {
         this.id = id;
@@ -63,6 +88,4 @@ public class Reservation {
     public void setStatus(ReservationStatus status) {
         this.status = status;
     }
-
-    // getters & setters
 }

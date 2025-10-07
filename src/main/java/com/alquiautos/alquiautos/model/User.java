@@ -2,11 +2,28 @@ package com.alquiautos.alquiautos.model;
 
 import java.time.LocalDateTime;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "users")
 public class User {
+    @Id
     private String id;
+
+    @Column(nullable = false, unique = true)
     private String email;
-    private String passwordHash; // almacenar hash
+
+    @Column(nullable = false)
+    private String passwordHash;
+
+    @Column(nullable = false)
     private String fullName;
+
+    @Column(nullable = false)
     private LocalDateTime createdAt;
 
     public User() {}
@@ -19,7 +36,12 @@ public class User {
         this.createdAt = LocalDateTime.now();
     }
 
-
+    @PrePersist
+    public void prePersist() {
+        if (this.createdAt == null) {
+            this.createdAt = LocalDateTime.now();
+        }
+    }
 
     // getters & setters
     public String getId() {
@@ -52,6 +74,4 @@ public class User {
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
-    // equals/hashCode based on id
-    
 }
